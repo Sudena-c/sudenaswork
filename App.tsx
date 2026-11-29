@@ -63,6 +63,7 @@ const App: React.FC = () => {
   };
 
   useEffect(() => {
+    document.documentElement.classList.remove('maroon');
     if (theme === Theme.DARK) {
       document.documentElement.classList.add('dark');
     } else {

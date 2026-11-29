@@ -558,131 +558,336 @@ export const PROJECTS: Project[] = [
     ]
   },
 
-  // 6) Internship 2nd (collation of posters and social media creatives, scrollable in pairs or horizontal)
+  // 6) Internship 2nd & Freelance: Posters & Social Media Creatives Postcard
   {
     id: 'p-internship-2',
-    title: 'Posters & Social Media Creatives Collection',
+    title: 'Posters & Social Media Creatives',
     category: 'Internship Work',
     year: '2026',
-    role: 'Graphic & Campaign Design Intern',
-    duration: '14 Weeks Internship',
-    tools: ['Photoshop', 'Illustrator', 'Figma', 'Art Direction', 'Typography', 'Social Strategy'],
+    role: 'Poster & Social Media Design',
+    duration: 'Postcard Collection',
+    tools: ['Event Posters', 'Social Media Creatives'],
     isInternship: true,
+    isGalleryOnly: true,
     projectSection: 'internship-freelance',
-    coverImage: 'https://i.ibb.co/6R65HMgq/Whats-App-Image-2026-09-18-at-13-23-19-2.jpg',
-    postcardNote: 'Dispatched from the studio: an expansive collation of typographic posters and punchy social media creatives, created to stop the scroll.',
+    coverImage: '',
+    postcardNote: 'Event posters and social media creatives — swipe through each visual with a one-liner below.',
     postcardRotation: -1.5,
-    shortDescription: 'A curated collation of campaign posters and social media creatives created during my internship, viewable in scrollable pairs or horizontally.',
-    fullDescription: 'During my internship, I developed a diverse series of promotional posters, typographic collaterals, and high-impact social media creatives for fast-moving client campaigns. This collection showcases how visual rhythm, bold color blocking, and sharp copywriting intersect across digital and physical touchpoints.',
-    problemHeadline: 'How do you sustain distinctive visual energy and typographic authority across high-frequency daily posters and social campaigns?',
-    problemBody: 'In fast-paced advertising and social storytelling, creatives must communicate instantly. Each poster and post in this collation was engineered to balance rapid readability with refined editorial elegance, turning routine announcements into memorable visual statements.',
+    shortDescription: 'Event posters and social media creatives — swipe horizontally to view each poster with a short one-liner below.',
+    fullDescription: '',
+    problemHeadline: '',
+    problemBody: '',
     process: [
-      {
-        id: 'ps-int2-1',
-        phase: 'The Spark',
-        title: 'The Campaign Pulse & Rapid Turnaround',
-        images: ['https://i.ibb.co/Fb19vPdw/Screenshot-2026-10-07-at-12-50-54-PM.png'],
-        description: 'Working within 24-to-48-hour sprint cycles to pitch, iterate, and finalize poster layouts and social media sets for various brand activations.',
-        reflection: 'Speed forces you to trust your instinct. When you only have hours to craft a poster, you learn which elements are essential and which are merely decorative clutter.',
-        decisionNote: 'Established modular typographic templates with expressive display titles and clean informational hierarchies.',
-        research: {
-          primary: 'Analyzed eye-tracking data across mobile feeds and poster streetboards to optimize focal landing points.',
-          secondary: 'Curated inspiration from Swiss International Style, brutalist gig posters, and modern editorial digital carousels.',
-          insights: [
-            'Posters paired side-by-side create a compelling visual dialogue, encouraging viewers to compare details.',
-            'High-contrast typography paired with raw photographic textures generates the highest feed retention.',
-            'Consistency in color temperature gives disparate campaign posts a unified signature.'
-          ]
-        }
-      },
-      {
-        id: 'ps-int2-2',
-        phase: 'Craft',
-        title: 'Typographic Tension & Color Dynamics',
-        images: ['https://i.ibb.co/6R65HMgq/Whats-App-Image-2026-09-18-at-13-23-19-2.jpg'],
-        description: 'Pairing tight negative space with exaggerated kerning, vibrant gradient maps, and custom distressed texture overlays.',
-        reflection: 'The beauty of poster design is total creative autonomy within a single rectangular canvas. Every millimeter of bleed and margin serves the message.',
-        layout: 'split'
-      },
       {
         id: 'ps-int2-collection',
         phase: 'Outcome',
-        title: 'The Scrollable Collection: Posters & Social Creatives',
+        title: 'Posters & Social Media Creatives',
         layout: 'featured',
-        description: 'A rich collation of posters and social media creatives created during the internship. Experience them scrolling in pairs side-by-side or horizontally.',
         deliverableGroups: [
           {
-            id: 'dg-posters-collection',
-            category: 'Posters & Social Media Creatives Collation',
-            description: 'Scroll through the collection in curated pairs or toggle horizontal scroll to swipe through them seamlessly.',
-            displayMode: 'pairs',
+            id: 'dg-posters-events',
+            category: 'Event Posters',
+            description: '2 event posters · 4 image attachment slots',
+            displayMode: 'horizontal-scroll',
             items: [
               {
-                id: 'post-1',
-                title: 'Poster 01 — Modernist Typographic Statement',
-                caption: 'High-contrast typography exploration playing with letterform scale and brutalist margins.',
-                image: 'https://i.ibb.co/fzL8SKqt/Silver-Portrait-Print-03.png',
-                aspect: 'portrait'
+                id: 'event-1',
+                title: 'Event Poster 01',
+                caption: 'One-liner describing the first event or live show.',
+                image: 'https://i.ibb.co/qLPp4DFZ/New-Production-calling.jpg',
+                aspect: 'portrait',
+                placeholderHint: 'Attach Event Poster 01 (Image 1 of 4)'
               },
               {
-                id: 'post-2',
-                title: 'Poster 02 — Macro Form & Texture Study',
-                caption: 'Close-up macro study capturing metallic reflection, delicate shadows, and sculptural shape.',
-                image: 'https://i.ibb.co/VYfwjSSv/Silver-Macro-Print-02.png',
-                aspect: 'portrait'
+                id: 'event-2',
+                title: 'Event Poster 01 — Alternate',
+                caption: 'One-liner describing this event poster variation.',
+                image: 'https://i.ibb.co/XrPNDbBz/Urja-Productions-Auditions-Post.png',
+                aspect: 'portrait',
+                placeholderHint: 'Attach Event Poster image 2 of 4'
               },
               {
-                id: 'post-3',
-                title: 'Creative 03 — Editorial Brand Teaser',
-                caption: 'Square campaign creative engineered to hook attention on Instagram and mobile feeds.',
-                image: 'https://i.ibb.co/99zks5tT/04.png',
-                aspect: 'square'
+                id: 'event-3',
+                title: 'Event Poster 02',
+                caption: 'One-liner describing the second event or live show.',
+                image: 'https://i.ibb.co/W487DmjT/The-Others-Day-Poster.jpg',
+                aspect: 'portrait',
+                placeholderHint: 'Attach Event Poster 02 (Image 3 of 4)'
               },
               {
-                id: 'post-4',
-                title: 'Creative 04 — Typographic Manifesto Post',
-                caption: 'Carousel title creative featuring bold typographic hierarchy and confident negative space.',
-                image: 'https://i.ibb.co/yt1wVty/05.png',
-                aspect: 'square'
+                id: 'event-4',
+                title: 'Event Poster 02 — Alternate',
+                caption: 'One-liner describing this event poster variation.',
+                image: 'https://i.ibb.co/LdJpXnhR/Pastel-Instagram-Theatre-Poster-Mockup.png',
+                aspect: 'portrait',
+                placeholderHint: 'Attach Event Poster image 4 of 4'
+              }
+            ]
+          },
+          {
+            id: 'dg-posters-social',
+            category: 'Social Media Creatives',
+            description: '10 image attachment slots for Vespa, Aprilia & brand social creatives',
+            displayMode: 'horizontal-scroll',
+            items: [
+              {
+                id: 'social-1',
+                title: 'Social Creative 01',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/XfcjPCY7/Dog-day-06.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 01'
               },
               {
-                id: 'post-5',
-                title: 'Poster 05 — Minimalist Product Architecture',
-                caption: 'Full-page campaign poster emphasizing subtle elegance and refined lighting.',
-                image: 'https://i.ibb.co/Rkct0KqC/Silver-Macro-Print-01.png',
-                aspect: 'portrait'
+                id: 'social-2',
+                title: 'Social Creative 02',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/ksHMjsnk/24-08-26-Ganesh-Chaturti-DC-02.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 02'
               },
               {
-                id: 'post-6',
-                title: 'Creative 06 — Spotlight Social Asset',
-                caption: 'Dynamic product highlight combining clean studio photography with minimal badge accents.',
-                image: 'https://i.ibb.co/RkVwgghD/02.png',
-                aspect: 'square'
+                id: 'social-3',
+                title: 'Social Creative 03',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/zH6wKGjH/Dog-day-04.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 03'
               },
               {
-                id: 'post-7',
-                title: 'Creative 07 — Editorial Style Guide Asset',
-                caption: 'Visual storytelling post demonstrating wearable layering and tactile everyday styling.',
-                image: 'https://i.ibb.co/MQXDxTM/03.png',
-                aspect: 'square'
+                id: 'social-4',
+                title: 'Social Creative 04',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/Fqgz2Z1T/Janmashtami-04.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 04'
               },
               {
-                id: 'post-8',
-                title: 'Poster 08 — Brand Ambassador Quote Poster',
-                caption: 'Bold typographic statement poster combining voice, identity, and editorial photography.',
-                image: 'https://i.ibb.co/xS4DScLK/06.png',
-                aspect: 'portrait'
+                id: 'social-5',
+                title: 'Social Creative 05',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/zTYpkkLM/Janmashtami-03.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 05'
+              },
+              {
+                id: 'social-6',
+                title: 'Social Creative 06',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/nNTxYVkN/05-Raksha-Bandhan.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 06'
+              },
+              {
+                id: 'social-7',
+                title: 'Social Creative 07',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/Cp1HfzpZ/Rakshabandhan-4.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 07'
+              },
+              {
+                id: 'social-8',
+                title: 'Social Creative 08',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/QtrfzRF/Rakshabandhan-3.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 08'
+              },
+              {
+                id: 'social-9',
+                title: 'Social Creative 09',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/QFWJ2bjC/Rakshabandhan-2.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 09'
+              },
+              {
+                id: 'social-10',
+                title: 'Social Creative 10',
+                caption: 'One-liner describing this social media creative.',
+                image: 'https://i.ibb.co/MxsTv3sf/08-Aprilia-July-2026.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Social Media Creative 10'
               }
             ]
           }
         ]
-      },
+      }
+    ]
+  },
+
+  // 7) Freelance 3rd: Branding - Kyamera Productions
+  {
+    id: 'p-freelance-kyamera',
+    title: 'Branding - Kyamera Productions',
+    category: 'Branding',
+    year: '2026',
+    role: 'Brand Identity & Logo Designer',
+    duration: 'Freelance ',
+    tools: ['Logo Design', 'Apparel', 'Stationery', 'Brand Identity'],
+    isInternship: false,
+    isGalleryOnly: true,
+    projectSection: 'internship-freelance',
+    coverImage: '',
+    postcardNote: 'Giving a bold monochrome visual voice to Kyamera Productions — from raw explorations to real life outcome.',
+    postcardRotation: 1.4,
+    shortDescription: 'Visual identity for Kyamera Productions — moving from logo explorations to a monochrome mark, crew apparel, stationery, and screen applications.',
+    fullDescription: 'Identity design for Kyamera Productions — visual system built for sets, print, and screen.',
+    problemHeadline: '',
+    problemBody: '',
+    process: [
       {
-        id: 'ps-int2-reflection',
-        phase: 'Reflection',
-        title: 'Speed, Adaptability & Creative Stamina',
-        description: 'Producing high volumes of posters and social assets under real studio deadlines taught me that consistency is born from rigorous systems, not luck.',
-        reflection: 'Every creative asset you build is an opportunity to experiment with a new typeface, grid, or color harmony. Never treat small formats as small opportunities.'
+        id: 'ps-kyamera-showcase',
+        phase: 'Outcome',
+        title: 'Branding — Kyamera Productions',
+        layout: 'featured',
+        deliverableGroups: [
+          {
+            id: 'dg-kyamera-explorations',
+            category: 'Logo Explorations',
+            description: 'Some initial directions testing camera geometry, balance, and silhouette clarity.',
+            displayMode: 'grid',
+            items: [
+              {
+                id: 'ky-exp-1',
+                title: 'Exploration 01',
+                caption: '01.',
+                image: 'https://i.ibb.co/FLq7Gqjj/Screenshot-2026-10-05-at-10-33-20-AM.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Exploration 01'
+              },
+              {
+                id: 'ky-exp-2',
+                title: 'Exploration 02',
+                caption: '02.',
+                image: 'https://i.ibb.co/whx7X1KT/Screenshot-2026-10-05-at-9-56-12-AM.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Exploration 02'
+              },
+              {
+                id: 'ky-exp-3',
+                title: 'Exploration 03',
+                caption: '03.',
+                image: 'https://i.ibb.co/Lmsgz3k/Screenshot-2026-10-05-at-9-56-18-AM.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Exploration 03'
+              },
+              {
+                id: 'ky-exp-4',
+                title: 'Exploration 04',
+                caption: '04.',
+                image: 'https://i.ibb.co/7xcZ5mGy/Screenshot-2026-10-05-at-9-56-36-AM.png',
+                aspect: 'square',
+                placeholderHint: 'Attach Exploration 04'
+              },
+              {
+                id: 'ky-exp-5',
+                title: 'Exploration 05',
+                caption: 'Refined directional candidate and finalizing.',
+                image: 'https://i.ibb.co/BHgPg65K/Whats-App-Image-2026-11-29-at-15-15-01.jpg',
+                aspect: 'square',
+                placeholderHint: 'Attach Exploration 05'
+              }
+            ]
+          },
+          {
+            id: 'dg-kyamera-final-logo',
+            category: 'Final Logo — Black & White',
+            description: 'One unmistakable mark built to hold contrast on both white paper and dark cinema frames.',
+            displayMode: 'pairs',
+            items: [
+              {
+                id: 'ky-final-black',
+                title: 'Final Logo — Black',
+                caption: 'Final logo in black.',
+                image: 'https://i.ibb.co/BSd8SbP/Final-Kyamera-Production-Logo-01.jpg',
+                aspect: 'landscape',
+                placeholderHint: 'Attach Final Black Logo'
+              },
+              {
+                id: 'ky-final-white',
+                title: 'Final Logo — White',
+                caption: 'Final logo in white.',
+                image: 'https://i.ibb.co/DPYxCG4f/Final-Kyamera-Production-Logo-copy-RGB.jpg',
+                aspect: 'landscape',
+                placeholderHint: 'Attach Final White Logo'
+              }
+            ]
+          },
+          {
+            id: 'dg-kyamera-delivered',
+            category: 'Work Delivered',
+            description: 'On-set crew apparel with 360° motion preview, and studio stationery.',
+            displayMode: 'pairs',
+            items: [
+              {
+                id: 'ky-del-tshirt-1',
+                title: 'T-Shirts Design — Black',
+                caption: 'Crew apparel front placement.',
+                image: 'https://i.ibb.co/jPpPz12y/Minimal-KYAMERA-T-Shirt-Mockup.png',
+                aspect: 'landscape',
+                placeholderHint: 'Attach T-Shirt Design 01'
+              },
+              {
+                id: 'ky-del-tshirt-2',
+                title: 'T-Shirts Design — White',
+                caption: 'Back graphic & silhouette detail.',
+                image: 'https://i.ibb.co/XxXKcSWt/Minimal-White-T-Shirt-Logo-Mockup.png',
+                aspect: 'landscape',
+                placeholderHint: 'Attach T-Shirt Design 02'
+              },
+              {
+                id: 'ky-del-letterhead-1',
+                title: 'Letterhead Design — Front',
+                caption: 'Official Kyamera Productions stationery.',
+                image: 'https://i.ibb.co/78J7Gv8/Kyamera-Letterhead.jpg',
+                aspect: 'portrait',
+                placeholderHint: 'Attach Letterhead Design 01'
+              },
+              {
+                id: 'ky-del-letterhead-2',
+                title: 'Letterhead Design — Mockup',
+                caption: 'Print specification & margin alignment.',
+                image: 'https://i.ibb.co/0jfRVhPB/Minimalist-KYAMERA-Production-Letterhead-Desk-Scene.png',
+                aspect: 'portrait',
+                placeholderHint: 'Attach Letterhead Design 02'
+              }
+            ]
+          },
+          {
+            id: 'dg-kyamera-demo',
+            category: 'Logo Demonstration',
+            description: 'Seeing the mark come alive across physical space and moving picture.',
+            displayMode: 'grid',
+            items: [
+              {
+                id: 'ky-demo-signage',
+                title: 'Studio Signage',
+                caption: 'Welcoming talent and clients at the physical studio entrance.',
+                image: 'https://i.ibb.co/84Myk2Dn/KYAMERA-Production-Studio-Entrance.png',
+                aspect: 'landscape',
+                placeholderHint: 'Attach Studio Signage'
+              },
+              {
+                id: 'ky-demo-intro',
+                title: 'Video Intro',
+                caption: 'Opening production slate before every cut.',
+                image: 'https://i.ibb.co/PZRnDYvN/Kyamera-Production-Film-Intro.png',
+                aspect: 'landscape',
+                placeholderHint: 'Attach Video Intro'
+              },
+              {
+                id: 'ky-demo-watermark',
+                title: 'Watermark on Video',
+                caption: 'Subtle corner signature on reels and showreels.',
+                image: 'https://i.ibb.co/PGygYYdy/Monochrome-Cinematographer-at-Work.png',
+                aspect: 'landscape',
+                placeholderHint: 'Attach Watermark on Video'
+              }
+            ]
+          }
+        ]
       }
     ]
   },

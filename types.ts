@@ -33,6 +33,7 @@ export interface DeliverableItem {
   title?: string;
   image: string;
   caption?: string;
+  placeholderHint?: string;
   aspect?: 'square' | 'portrait' | 'landscape' | 'banner' | 'wide';
 }
 
@@ -81,6 +82,7 @@ export interface Project {
   duration?: string;
   tools?: string[];
   isInternship?: boolean;
+  isGalleryOnly?: boolean;
   projectSection?: 'college' | 'internship-freelance';
   process: ProcessStep[];
 }

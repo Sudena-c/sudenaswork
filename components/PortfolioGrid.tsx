@@ -16,6 +16,7 @@ const CATEGORIES: { label: string; value: Category }[] = [
   { label: 'Immersive Design', value: 'Immersive Design Studio' },
   { label: 'Production Design', value: 'Production Design' },
   { label: 'Internship Work', value: 'Internship Work' },
+  { label: 'Branding', value: 'Branding' },
   { label: 'Illustration', value: 'Illustration' },
 ];
 
@@ -308,12 +309,57 @@ const PostcardItem: React.FC<PostcardItemProps> = ({ project, index, total, onCl
             
             {/* Left: The Postcard Visual */}
             <div className="md:col-span-6 relative group-hover:shadow-lg transition-all duration-500 rounded overflow-hidden aspect-[4/3] bg-stone-200 dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
-              <img
-                src={project.coverImage}
-                alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-stone-900/10 group-hover:bg-transparent transition-colors"></div>
+              {project.coverImage ? (
+                <>
+                  <img
+                    src={project.coverImage}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-stone-900/10 group-hover:bg-transparent transition-colors"></div>
+                </>
+              ) : (
+                <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-stone-100 via-pink-50/40 to-stone-200/80 dark:from-zinc-900 dark:via-zinc-900 dark:to-stone-950">
+                  <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-widest text-stone-500">
+                    <span>{project.id === 'p-freelance-kyamera' ? 'BRAND IDENTITY' : 'POSTCARD ARCHIVE'}</span>
+                    <span>{project.id === 'p-freelance-kyamera' ? '04 SECTIONS' : '02 SECTIONS'}</span>
+                  </div>
+                  {project.id === 'p-freelance-kyamera' ? (
+                    <div className="grid grid-cols-2 gap-2.5 my-auto py-3">
+                      <div className="rounded-sm border border-stone-300 dark:border-zinc-700 bg-[#f8f7f4] text-zinc-900 flex flex-col items-center justify-center p-3 text-center">
+                        <span className="font-serif text-sm font-bold tracking-tight">KYAMERA</span>
+                        <span className="font-mono text-[8px] uppercase tracking-widest text-stone-500 mt-1">Black Logo</span>
+                      </div>
+                      <div className="rounded-sm border border-zinc-700 bg-[#141416] text-zinc-100 flex flex-col items-center justify-center p-3 text-center">
+                        <span className="font-serif text-sm font-bold tracking-tight">KYAMERA</span>
+                        <span className="font-mono text-[8px] uppercase tracking-widest text-zinc-400 mt-1">White Logo</span>
+                      </div>
+                      <div className="col-span-2 rounded-sm border border-dashed border-stone-300 dark:border-stone-700 bg-white/70 dark:bg-zinc-800/60 px-3 py-2 flex items-center justify-between text-[9px] font-mono text-stone-600 dark:text-stone-300">
+                        <span>Explorations · Apparel · Stationery</span>
+                        <span>Signage · Video Demo</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-3 gap-2.5 my-auto py-3">
+                      <div className="aspect-[3/4] rounded-sm border border-dashed border-pink-300/80 dark:border-pink-800/60 bg-white/70 dark:bg-zinc-800/60 flex flex-col items-center justify-center p-2 text-center">
+                        <span className="font-mono text-[9px] text-pink-500">01–04</span>
+                        <span className="font-serif text-[11px] font-bold text-zinc-800 dark:text-zinc-200 mt-1">Event Posters</span>
+                      </div>
+                      <div className="aspect-[3/4] rounded-sm border border-dashed border-stone-300 dark:border-stone-700 bg-white/70 dark:bg-zinc-800/60 flex flex-col items-center justify-center p-2 text-center">
+                        <span className="font-mono text-[9px] text-stone-400">01–10</span>
+                        <span className="font-serif text-[11px] font-bold text-zinc-800 dark:text-zinc-200 mt-1">Social Creatives</span>
+                      </div>
+                      <div className="aspect-[3/4] rounded-sm border border-dashed border-stone-300 dark:border-stone-700 bg-white/50 dark:bg-zinc-800/40 flex flex-col items-center justify-center p-2 text-center">
+                        <span className="text-pink-400 text-sm">⇄</span>
+                        <span className="font-mono text-[8px] uppercase text-stone-500 mt-1">Swipe Row</span>
+                      </div>
+                    </div>
+                  )}
+                  <div className="text-[9px] font-mono text-stone-400 uppercase tracking-wider">
+                    {project.id === 'p-freelance-kyamera' ? 'Click to view identity & collaterals' : 'Click to open & attach posters'}
+                  </div>
+                </div>
+              )}
 
               {/* Photo Caption Strip */}
               <div className="absolute bottom-2 left-2 right-2 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md px-3 py-1.5 rounded-sm flex items-center justify-between text-[10px] font-mono text-stone-600 dark:text-stone-300">

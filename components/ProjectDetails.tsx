@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Project, ProcessStep, CampaignIdea, ResearchData } from '../types';
 import { PROJECTS } from '../constants';
 import CalendarFlipBook from './CalendarFlipBook';
+import PosterShelf from './PosterShelf';
+import BrandingShowcase from './BrandingShowcase';
 
 interface ProjectDetailsProps {
   project: Project;
@@ -30,7 +32,6 @@ function getYouTubeEmbedUrl(url: string): string | null {
 const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onImageClick }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const oohScrollRef = useRef<HTMLDivElement>(null);
-  const postersScrollRef = useRef<HTMLDivElement>(null);
 
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
   const [selectedIteration, setSelectedIteration] = useState<number>(0);
@@ -39,9 +40,6 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
   // OOH horizontal view mode (carousel vs grid)
   const [oohViewMode, setOohViewMode] = useState<'horizontal' | 'grid'>('horizontal');
   const [activeOohIndex, setActiveOohIndex] = useState(0);
-
-  // Internship 2nd poster collection view mode (pairs vs horizontal)
-  const [posterCollectionMode, setPosterCollectionMode] = useState<'pairs' | 'horizontal'>('pairs');
 
   const hasYouTubeSection =
     project.category === 'Immersive Design Studio' ||
@@ -175,7 +173,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
             type="button"
             onClick={onClose}
             className="group flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white px-3 py-1.5 rounded-full border border-stone-300 dark:border-stone-700 hover:border-zinc-900 dark:hover:border-zinc-100 bg-white/70 dark:bg-stone-900/70 transition-all shadow-sm"
-            title="Return to 7 Selected Works Stack"
+            title={`Return to ${PROJECTS.length} Selected Works Stack`}
           >
             <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
             <span className="font-semibold">Return to Stack</span>
@@ -208,6 +206,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
           )}
 
           {/* Phase / Chapter Indicators */}
+          {!project.isGalleryOnly && (
           <div className="hidden md:flex items-center space-x-1.5 text-[11px] font-mono">
             <button
               type="button"
@@ -254,6 +253,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
               </button>
             )}
           </div>
+          )}
 
           {/* Mobile / Compact Section Menu Button */}
           <div className="relative md:hidden">
@@ -269,23 +269,27 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
             {showSectionMenu && (
               <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-sm shadow-xl p-2 z-50 space-y-1 text-xs font-mono">
                 <div className="text-[10px] text-stone-400 uppercase tracking-widest px-2 py-1">Jump to Section:</div>
-                <button
-                  type="button"
-                  onClick={(e) => { setShowSectionMenu(false); scrollToId('chapter-spark', e); }}
-                  className="w-full text-left px-2.5 py-1.5 rounded hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 block"
-                >
-                  ✦ The Spark & Problem
-                </button>
-                {project.process.map((step, idx) => (
-                  <button
-                    key={step.id}
-                    type="button"
-                    onClick={(e) => { setShowSectionMenu(false); scrollToId(`step-${step.id}`, e); }}
-                    className="w-full text-left px-2.5 py-1.5 rounded hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 block truncate"
-                  >
-                    {step.phase ?? `Phase ${idx + 1}`}: {step.title}
-                  </button>
-                ))}
+                {!project.isGalleryOnly && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => { setShowSectionMenu(false); scrollToId('chapter-spark', e); }}
+                      className="w-full text-left px-2.5 py-1.5 rounded hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 block"
+                    >
+                      ✦ The Spark & Problem
+                    </button>
+                    {project.process.map((step, idx) => (
+                      <button
+                        key={step.id}
+                        type="button"
+                        onClick={(e) => { setShowSectionMenu(false); scrollToId(`step-${step.id}`, e); }}
+                        className="w-full text-left px-2.5 py-1.5 rounded hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 block truncate"
+                      >
+                        {step.phase ?? `Phase ${idx + 1}`}: {step.title}
+                      </button>
+                    ))}
+                  </>
+                )}
                 {hasYouTubeSection && (
                   <button
                     type="button"
@@ -340,21 +344,30 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
           
           <div className="h-1.5 w-full absolute top-0 left-0 bg-gradient-to-r from-red-400/40 via-blue-400/40 to-amber-400/40 opacity-70"></div>
 
-          <div className="flex flex-wrap items-start justify-between gap-6 border-b border-stone-200 dark:border-stone-800 pb-8 mb-8">
+          <div className={`flex flex-wrap items-start justify-between gap-6 ${!project.isGalleryOnly ? 'border-b border-stone-200 dark:border-stone-800 pb-8 mb-8' : ''}`}>
             <div className="space-y-2">
               <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-stone-400">
-                <span>DISPATCH FROM THE STUDIO</span>
+                <span>{project.isGalleryOnly ? 'POSTCARD ARCHIVE' : 'DISPATCH FROM THE STUDIO'}</span>
                 <span>·</span>
                 <span>{project.category}</span>
-                {project.isInternship && (
+                {project.isInternship ? (
                   <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 rounded font-semibold text-[9px]">
                     INTERNSHIP WORK
                   </span>
-                )}
+                ) : project.projectSection === 'internship-freelance' ? (
+                  <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 rounded font-semibold text-[9px]">
+                    FREELANCE WORK
+                  </span>
+                ) : null}
               </div>
               <h1 className="text-4xl sm:text-6xl font-serif font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
                 {project.title}
               </h1>
+              {project.isGalleryOnly && project.fullDescription && (
+                <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 font-light max-w-2xl pt-2 leading-relaxed">
+                  {project.fullDescription}
+                </p>
+              )}
             </div>
 
             {/* Vintage Postmark stamp */}
@@ -363,46 +376,53 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
               <span className="font-serif italic font-bold text-lg text-stone-800 dark:text-stone-200">
                 {project.year ?? '2026'}
               </span>
-              <span className="block text-[7px] font-mono text-stone-500 uppercase">CASE STORY</span>
-            </div>
-          </div>
-
-          {/* Quick Specifications Metadata */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 text-xs font-mono">
-            <div>
-              <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Role</span>
-              <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block">{project.role ?? 'Communication Design'}</span>
-            </div>
-            <div>
-              <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Timeline</span>
-              <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block">{project.duration ?? '4 Weeks'}</span>
-            </div>
-            <div>
-              <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Context</span>
-              <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block">{project.category}</span>
-            </div>
-            <div>
-              <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Core Tools</span>
-              <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block truncate">
-                {project.tools ? project.tools.join(', ') : 'Design Systems'}
+              <span className="block text-[7px] font-mono text-stone-500 uppercase">
+                {project.isGalleryOnly ? 'POSTCARD' : 'CASE STORY'}
               </span>
             </div>
           </div>
 
-          {/* Handwritten Dispatch Note */}
-          {project.postcardNote && (
-            <div className="mt-8 p-4 rounded bg-stone-100/80 dark:bg-stone-800/40 border-l-2 border-stone-400 dark:border-stone-600">
-              <span className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block mb-1">
-                Thought though thought:
-              </span>
-              <p className="font-hand text-2xl text-stone-800 dark:text-stone-200 leading-snug">
-                "{project.postcardNote}"
-              </p>
-            </div>
+          {!project.isGalleryOnly && (
+            <>
+              {/* Quick Specifications Metadata */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2 text-xs font-mono">
+                <div>
+                  <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Role</span>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block">{project.role ?? 'Communication Design'}</span>
+                </div>
+                <div>
+                  <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Timeline</span>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block">{project.duration ?? '4 Weeks'}</span>
+                </div>
+                <div>
+                  <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Context</span>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block">{project.category}</span>
+                </div>
+                <div>
+                  <span className="text-stone-400 block uppercase tracking-wider text-[10px]">Core Tools</span>
+                  <span className="font-medium text-zinc-800 dark:text-zinc-200 mt-0.5 block truncate">
+                    {project.tools ? project.tools.join(', ') : 'Design Systems'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Handwritten Dispatch Note */}
+              {project.postcardNote && (
+                <div className="mt-8 p-4 rounded bg-stone-100/80 dark:bg-stone-800/40 border-l-2 border-stone-400 dark:border-stone-600">
+                  <span className="text-[9px] font-mono uppercase tracking-widest text-stone-400 block mb-1">
+                    Thought though thought:
+                  </span>
+                  <p className="font-hand text-2xl text-stone-800 dark:text-stone-200 leading-snug">
+                    "{project.postcardNote}"
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </div>
 
         {/* Hero Cover Media / Main Visual */}
+        {!project.isGalleryOnly && project.coverImage && (
         <div className="space-y-4">
           <div 
             className="w-full aspect-[16/10] md:aspect-[16/9] rounded-sm overflow-hidden bg-stone-200 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 cursor-zoom-in relative group shadow-sm"
@@ -422,6 +442,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
             {project.shortDescription}
           </p>
         </div>
+        )}
 
         {/* Dedicated YouTube Video Integration (Top placement for Primary Film) */}
         {hasYouTubeSection && (
@@ -528,6 +549,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
         )}
 
         {/* CHAPTER 1: The Spark & The Human Problem (Why I made it) */}
+        {!project.isGalleryOnly && (
         <section id="chapter-spark" className="space-y-8 border-t border-stone-200 dark:border-stone-800 pt-16">
           <div className="flex items-center space-x-3 text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400">
             <span>CHAPTER 01</span>
@@ -550,39 +572,44 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
             </div>
           )}
         </section>
+        )}
 
         {/* PROCESS CHAPTERS: Unfolding Step by Step */}
-        <div className="space-y-24">
+        <div className={project.isGalleryOnly ? 'space-y-12' : 'space-y-24'}>
           {project.process.map((step, idx) => (
             <section 
               key={step.id} 
               id={`step-${step.id}`}
-              className="border-t border-stone-200 dark:border-stone-800 pt-16 space-y-10"
+              className={project.isGalleryOnly ? 'space-y-8' : 'border-t border-stone-200 dark:border-stone-800 pt-16 space-y-10'}
             >
               
-              {/* Chapter Badge */}
-              <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800/80 pb-4">
-                <div className="flex items-center space-x-3 text-xs font-mono uppercase tracking-widest text-stone-400">
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">CHAPTER {String(idx + 2).padStart(2, '0')}</span>
-                  <span>·</span>
-                  <span className="text-amber-600 dark:text-amber-400 font-medium">{step.phase ?? 'PROCESS'}</span>
-                </div>
-                <span className="text-[10px] font-mono text-stone-400 uppercase tracking-widest">
-                  PHASE {idx + 1} OF {project.process.length}
-                </span>
-              </div>
+              {/* Chapter Badge & Narrative (hidden for clean poster-only postcards) */}
+              {!project.isGalleryOnly && (
+                <>
+                  <div className="flex items-center justify-between border-b border-stone-100 dark:border-stone-800/80 pb-4">
+                    <div className="flex items-center space-x-3 text-xs font-mono uppercase tracking-widest text-stone-400">
+                      <span className="font-bold text-zinc-900 dark:text-zinc-100">CHAPTER {String(idx + 2).padStart(2, '0')}</span>
+                      <span>·</span>
+                      <span className="text-amber-600 dark:text-amber-400 font-medium">{step.phase ?? 'PROCESS'}</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-stone-400 uppercase tracking-widest">
+                      PHASE {idx + 1} OF {project.process.length}
+                    </span>
+                  </div>
 
-              {/* Title & Narrative Description */}
-              <div className="space-y-4 max-w-3xl">
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-zinc-900 dark:text-zinc-100">
-                  {step.title}
-                </h3>
-                {step.description && (
-                  <p className="text-base sm:text-lg text-stone-600 dark:text-stone-400 font-light leading-relaxed">
-                    {step.description}
-                  </p>
-                )}
-              </div>
+                  {/* Title & Narrative Description */}
+                  <div className="space-y-4 max-w-3xl">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-zinc-900 dark:text-zinc-100">
+                      {step.title}
+                    </h3>
+                    {step.description && (
+                      <p className="text-base sm:text-lg text-stone-600 dark:text-stone-400 font-light leading-relaxed">
+                        {step.description}
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
 
               {/* Decision Note Callout */}
               {step.decisionNote && (
@@ -729,10 +756,23 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
                 </div>
               )}
 
-              {/* Deliverable Groups (Categorized outcome sections: Print, Social, OOH, Digital, Gallery, Posters) */}
+              {/* Deliverable Groups (Categorized outcome sections: Print, Social, OOH, Digital, Gallery, Posters, Branding) */}
               {step.deliverableGroups && step.deliverableGroups.length > 0 && (
+                step.deliverableGroups.every((g) => g.id.startsWith('dg-kyamera')) ? (
+                  <BrandingShowcase
+                    groups={step.deliverableGroups}
+                    onImageClick={onImageClick}
+                  />
+                ) : (
                 <div className="space-y-16 pt-4">
-                  {step.deliverableGroups.map((group) => (
+                  {step.deliverableGroups.map((group) =>
+                    group.id.startsWith('dg-posters') ? (
+                      <PosterShelf
+                        key={group.id}
+                        group={group}
+                        onImageClick={onImageClick}
+                      />
+                    ) : (
                     <div 
                       key={group.id} 
                       id={`group-${group.id}`}
@@ -750,7 +790,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
                           </h4>
                         </div>
 
-                        {/* View Mode controls if group is OOH or Posters Collection */}
+                        {/* View Mode controls if group is OOH */}
                         {group.id === 'dg-ooh' ? (
                           <div className="flex items-center space-x-2">
                             <button
@@ -774,31 +814,6 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
                               }`}
                             >
                               ⊞ Grid View
-                            </button>
-                          </div>
-                        ) : group.id === 'dg-posters-collection' ? (
-                          <div className="flex items-center space-x-2">
-                            <button
-                              type="button"
-                              onClick={() => setPosterCollectionMode('pairs')}
-                              className={`px-3 py-1 rounded text-xs font-mono uppercase tracking-wider transition-colors ${
-                                posterCollectionMode === 'pairs'
-                                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-semibold'
-                                  : 'bg-stone-100 dark:bg-stone-800 text-stone-500'
-                              }`}
-                            >
-                              ⊞ Pairs View
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setPosterCollectionMode('horizontal')}
-                              className={`px-3 py-1 rounded text-xs font-mono uppercase tracking-wider transition-colors ${
-                                posterCollectionMode === 'horizontal'
-                                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-semibold'
-                                  : 'bg-stone-100 dark:bg-stone-800 text-stone-500'
-                              }`}
-                            >
-                              ⇄ Horizontal Swipe
                             </button>
                           </div>
                         ) : (
@@ -950,125 +965,6 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
                             ))}
                           </div>
                         )
-                      ) : group.id === 'dg-posters-collection' ? (
-                        /* 6) Internship 2nd: Posters & Social Media Creatives Collation (Scroll in Pairs OR Horizontal) */
-                        posterCollectionMode === 'pairs' ? (
-                          <div className="space-y-8">
-                            <div className="text-xs font-mono text-stone-500 flex items-center space-x-2">
-                              <span>✦ Pairs View: scrolling brings up posters side-by-side in balanced pairs</span>
-                            </div>
-
-                            {/* Posters in Pairs Grid: 2 per row */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                              {group.items.map((item, idx) => (
-                                <div key={idx} className="space-y-4 group">
-                                  <div
-                                    onClick={() => onImageClick(item.image, group.items.map(i => i.image))}
-                                    className={`relative cursor-zoom-in rounded overflow-hidden bg-stone-200 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md group-hover:border-zinc-900 dark:group-hover:border-zinc-100 transition-all ${
-                                      item.aspect === 'square' ? 'aspect-square' : 'aspect-[3/4]'
-                                    }`}
-                                  >
-                                    <img
-                                      src={item.image}
-                                      alt={item.title ?? `Poster ${idx + 1}`}
-                                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                                    />
-                                    <div className="absolute inset-0 bg-stone-900/10 group-hover:bg-transparent transition-colors" />
-                                    <div className="absolute top-3 right-3 px-2.5 py-1 bg-black/70 backdrop-blur-sm rounded text-[9px] font-mono text-white">
-                                      Pair {(Math.floor(idx / 2)) + 1} · Item {idx + 1}
-                                    </div>
-                                    <div className="absolute bottom-3 left-3 right-3 p-2 bg-black/60 backdrop-blur-sm rounded text-[10px] font-mono text-white opacity-0 group-hover:opacity-100 transition-opacity truncate">
-                                      {item.title} ↗
-                                    </div>
-                                  </div>
-
-                                  <div className="space-y-1">
-                                    <div className="flex items-center space-x-2 text-[10px] font-mono uppercase text-amber-600 dark:text-amber-400">
-                                      <span>CREATIVE {String(idx + 1).padStart(2, '0')}</span>
-                                      <span>·</span>
-                                      <span>{item.aspect === 'square' ? 'Social Creative' : 'Campaign Poster'}</span>
-                                    </div>
-                                    <h5 className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">
-                                      {item.title}
-                                    </h5>
-                                    {item.caption && (
-                                      <p className="text-xs text-stone-500 font-light leading-relaxed">
-                                        {item.caption}
-                                      </p>
-                                    )}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        ) : (
-                          /* Horizontal Swipe Mode for Poster Collection */
-                          <div className="space-y-4">
-                            <div className="flex items-center justify-between text-xs font-mono text-stone-500">
-                              <span>Swipe horizontally through the poster & social creative collection</span>
-                              <div className="flex space-x-2">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (postersScrollRef.current) {
-                                      postersScrollRef.current.scrollBy({ left: -400, behavior: 'smooth' });
-                                    }
-                                  }}
-                                  className="w-8 h-8 rounded border border-stone-300 dark:border-stone-700 flex items-center justify-center hover:bg-stone-200 dark:hover:bg-stone-800"
-                                >
-                                  ←
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (postersScrollRef.current) {
-                                      postersScrollRef.current.scrollBy({ left: 400, behavior: 'smooth' });
-                                    }
-                                  }}
-                                  className="w-8 h-8 rounded border border-stone-300 dark:border-stone-700 flex items-center justify-center hover:bg-stone-200 dark:hover:bg-stone-800"
-                                >
-                                  →
-                                </button>
-                              </div>
-                            </div>
-
-                            <div 
-                              ref={postersScrollRef}
-                              className="flex gap-6 overflow-x-auto pb-6 pt-2 snap-x snap-mandatory scroll-smooth no-scrollbar"
-                            >
-                              {group.items.map((item, idx) => (
-                                <div
-                                  key={idx}
-                                  className="flex-shrink-0 w-[300px] sm:w-[380px] snap-center space-y-3 group"
-                                >
-                                  <div
-                                    onClick={() => onImageClick(item.image, group.items.map(i => i.image))}
-                                    className={`relative cursor-zoom-in rounded overflow-hidden bg-stone-200 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md group-hover:border-zinc-900 dark:group-hover:border-zinc-100 transition-all ${
-                                      item.aspect === 'square' ? 'aspect-square' : 'aspect-[3/4]'
-                                    }`}
-                                  >
-                                    <img
-                                      src={item.image}
-                                      alt={item.title ?? `Poster ${idx + 1}`}
-                                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                                    />
-                                    <div className="absolute top-2 right-2 px-2 py-0.5 bg-black/60 backdrop-blur-sm rounded text-[9px] font-mono text-white">
-                                      0{idx + 1}
-                                    </div>
-                                  </div>
-                                  <h5 className="font-serif font-bold text-sm text-zinc-900 dark:text-zinc-100">
-                                    {item.title}
-                                  </h5>
-                                  {item.caption && (
-                                    <p className="text-xs text-stone-500 font-light truncate">
-                                      {item.caption}
-                                    </p>
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )
                       ) : group.id === 'dg-social' ? (
                         /* 2) Social Media Grid for 6 posts: 3x2 authentic Instagram layout */
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -1174,8 +1070,10 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
                         </div>
                       )}
                     </div>
-                  ))}
+                    )
+                  )}
                 </div>
+                )
               )}
 
               {/* Step Images Gallery (or Real Flipping Calendar for 12-Month Calendar Outcome) */}
@@ -1366,7 +1264,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({ project, onClose, onIma
           <div className="bg-[#fcfbfa] dark:bg-[#151518] p-8 sm:p-12 rounded-sm border border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-8 shadow-sm">
             <div className="space-y-2 text-center sm:text-left">
               <span className="font-mono text-xs uppercase tracking-widest text-stone-400 block">
-                Next Story in Stack ({(currentIndex + 1) % PROJECTS.length + 1} of 7):
+                Next Story in Stack ({(currentIndex + 1) % PROJECTS.length + 1} of {PROJECTS.length}):
               </span>
               <h4 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 dark:text-zinc-100">
                 {nextProject.title}
