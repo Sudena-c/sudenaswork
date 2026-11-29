@@ -729,7 +729,7 @@ export const PROJECTS: Project[] = [
     isInternship: false,
     isGalleryOnly: true,
     projectSection: 'internship-freelance',
-    coverImage: '',
+    coverImage: 'https://i.ibb.co/84Myk2Dn/KYAMERA-Production-Studio-Entrance.png',
     postcardNote: 'Giving a bold monochrome visual voice to Kyamera Productions — from raw explorations to real life outcome.',
     postcardRotation: 1.4,
     shortDescription: 'Visual identity for Kyamera Productions — moving from logo explorations to a monochrome mark, crew apparel, stationery, and screen applications.',
